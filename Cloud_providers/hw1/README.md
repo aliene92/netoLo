@@ -1,6 +1,6 @@
 # Домашнее задание к занятию «Организация сети»
 
-Выполнено в Yandex Cloud (зона `ru-central1-a`) с помощью Terraform v1.17.3 on windows_amd64,
+Выполнено в Yandex Cloud (зона `ru-central1-a`) с помощью Terraform v1.16.1,
 провайдер `yandex-cloud/yandex` v0.225.0.
 
 ## Структура репозитория
@@ -57,13 +57,13 @@ Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
 Outputs:
 
 nat_instance_private_ip = "192.168.10.254"
-nat_instance_public_ip = "89.169.137.196"
+nat_instance_public_ip = "84.201.175.60"
 private_vm_ip = "192.168.20.10"
-public_vm_private_ip = "192.168.10.28"
-public_vm_public_ip = "89.169.138.240"
-ssh_private_vm = "ssh -J ubuntu@89.169.138.240 ubuntu@192.168.20.10"
-ssh_public_vm = "ssh -A ubuntu@89.169.138.240"
-vpc_id = "enpbj7apnvfp8l43i94n"
+public_vm_private_ip = "192.168.10.10"
+public_vm_public_ip = "84.201.157.90"
+ssh_private_vm = "ssh -J ubuntu@84.201.157.90 ubuntu@192.168.20.10"
+ssh_public_vm = "ssh -A ubuntu@84.201.157.90"
+vpc_id = "enpf7jd58quv6lf13oh9"
 ```
 
 ## Проверка: интернет с публичной ВМ
