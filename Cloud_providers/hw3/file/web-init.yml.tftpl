@@ -1,0 +1,49 @@
+#cloud-config
+users:
+  - name: ${vm_user}
+    groups: sudo
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+write_files:
+  - path: /var/www/html/index.html
+    permissions: '0644'
+    owner: root:root
+    content: |
+      <!DOCTYPE html>
+      <html lang="ru">
+      <head>
+        <meta charset="utf-8">
+        <title>Netology 15.2 — балансировка нагрузки</title>
+        <style>
+          body { font-family: system-ui, sans-serif; background: #0b1f3a;
+                 color: #e8f0ff; margin: 0; padding: 48px 16px; text-align: center; }
+          h1 { font-weight: 600; letter-spacing: .3px; }
+          .host { display: inline-block; margin: 16px 0 32px; padding: 10px 22px;
+                  background: #1f6feb; border-radius: 999px; font-size: 22px;
+                  font-family: ui-monospace, monospace; }
+          img { max-width: 720px; width: 100%; border-radius: 14px;
+                box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+          footer { margin-top: 36px; color: #8fc3ff; font-size: 14px; }
+          code { background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 4px; }
+        </style>
+      </head>
+      <body>
+        <h1>Instance Group за балансировщиком</h1>
+        <div class="host">__HOSTNAME__</div>
+        <div>
+          <img src="${image_url}" alt="Картинка из Yandex Object Storage">
+        </div>
+        <footer>
+          Картинка отдаётся из бакета Object Storage<br>
+          <code>${image_url}</code>
+        </footer>
+      </body>
+      </html>
+
+runcmd:
+  - sed -i "s|__HOSTNAME__|$(hostname)|g" /var/www/html/index.html
+  - systemctl enable apache2
+  - systemctl restart apache2
