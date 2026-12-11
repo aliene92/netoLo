@@ -1,6 +1,6 @@
 # Домашнее задание к занятию «Организация сети»
 
-Выполнено в Yandex Cloud (зона `ru-central1-a`) с помощью Terraform 1.9.8,
+Выполнено в Yandex Cloud (зона `ru-central1-a`) с помощью Terraform v1.17.3 on windows_amd64,
 провайдер `yandex-cloud/yandex` v0.225.0.
 
 ## Структура репозитория
