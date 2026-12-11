@@ -175,8 +175,8 @@ lamp-3
 Во время непрерывного опроса балансировщика вручную удалена ВМ `lamp-1`:
 
 ```console
-$ yc compute instance delete fhmpolem3o32qqao7tob
-done (33s)
+mrk@mrk-bnt:~/hw15-2$ yc compute instance delete fhmpolem3o32qqao7tob
+done (30s)
 ```
 
 Опрос не показал ни одной ошибки — оставшиеся две ВМ приняли нагрузку:
