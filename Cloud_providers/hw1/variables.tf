@@ -13,7 +13,7 @@ variable "folder_id" {
 variable "sa_key_file" {
   type        = string
   description = "Путь к авторизованному ключу сервисного аккаунта"
-  default     = "authorized_key.json"
+  default     = "~/.yc-keys/authorized_key.json"
 }
 
 variable "default_zone" {
@@ -96,7 +96,7 @@ variable "vm_user" {
 
 variable "public_key_path" {
   type    = string
-  default = "C:/Users/alexey.markov/.ssh/ssh-key-winwrk.pub"
+  default = "~/.ssh/id_ed25519.pub"
 }
 
 variable "labels" {
