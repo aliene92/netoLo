@@ -15,7 +15,6 @@
     ├── storage.tf              # сервисный аккаунт, статический ключ, бакет, картинка
     ├── instance-group.tf       # Instance Group с шаблоном LAMP и health check
     ├── nlb.tf                  # сетевой балансировщик
-    ├── alb.tf                  # Application Load Balancer (см. раздел 4)
     ├── outputs.tf              # адреса балансировщика и ссылка на картинку
     ├── example.tfvars          # шаблон terraform.tfvars
     └── files/
