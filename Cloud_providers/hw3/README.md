@@ -208,5 +208,72 @@ hw15.mrk.bar.website.yandexcloud.net.
 $ curl -sI http://hw15.mrk.bar | head -3
 HTTP/1.1 200 OK
 Server: nginx
-Date: Mon, 07 Sep 2026 10:26:46 GMT
+Date: Fri, 11 Dec 2026 17:42:15 GMT
+```
+**5. Сертификат Let's Encrypt** выпущен в Certificate Manager, права на домен
+подтверждены через http://...acme-challenge...
+
+
+Параметры выпущенного сертификата:
+
+```
+Имя:              hw15mrkbar
+Идентификатор:    fpqp3jttdqc8tq1sdtnk
+Статус:           Issued
+Тип:              Managed
+Провайдер:        LETS_ENCRYPT
+Домены:           hw15.mrk.bar
+Издатель:         CN=YR2,O=Let's Encrypt,C=US
+Начало действия:  11.12.2026
+Дата окончания:   11.12.2026
+```
+
+**6. Сертификат применён** к бакету в разделе HTTPS.
+
+### Результат
+
+```console
+mrk@mrk-bnt:~/hw15-3$ curl -sIv https://hw15.mrk.bar 2>&1 | grep -E "subject:|issuer:|HTTP/2 "
+*   subject: C=RU; ST=Moscow; L=Moscow; O=YANDEX LLC; CN=*.storage-1.yandexcloud.net
+*   issuer: C=BE; O=GlobalSign nv-sa; CN=GlobalSign GCC R46 OV TLS CA 2025
+
+mrk@mrk-bnt:~/hw15-3$ curl -sI https://hw15.mrk.bar | head -3
+HTTP/2 200 
+server: nginx
+date: Fri, 11 Dec 2026 18:19:31 GMT
+```
+
+Сайт: https://hw15.mrk.bar
+
+![scr3](scrs/scr3.png)
+
+![scr4](scrs/scr4.png)
+
+---
+
+## Вывод `terraform output`
+
+```console
+mrk@mrk-bnt:~/hw15-3$ terraform output
+bucket_name = "markovalex-netology-kms-2026-12-08"
+image_url = "https://storage.yandexcloud.net/markovalex-netology-kms-2026-12-08/image.jpg"
+instance_group_id = "cl11p75iqt3dd3spcoru"
+instance_group_ips = {
+  "lamp-1" = {
+    "external" = "89.169.154.241"
+    "internal" = "192.168.10.17"
+  }
+  "lamp-2" = {
+    "external" = "89.169.149.75"
+    "internal" = "192.168.10.12"
+  }
+  "lamp-3" = {
+    "external" = "51.250.91.95"
+    "internal" = "192.168.10.5"
+  }
+}
+kms_key_id = "abjb1eq843hmk76l7a4q"
+kms_key_name = "bucket-encryption-key"
+nlb_ip = "62.84.119.215"
+nlb_url = "http://62.84.119.215/"
 ```
