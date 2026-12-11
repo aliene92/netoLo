@@ -69,25 +69,25 @@ vpc_id = "enpf7jd58quv6lf13oh9"
 ## Проверка: интернет с публичной ВМ
 
 ```console
-$ ssh -A ubuntu@84.201.135.135
+$ ssh -A ubuntu@84.201.157.90
 
 ubuntu@public-vm:~$ ip -br a
-lo               UNKNOWN        127.0.0.1/8 ::1/128
-eth0             UP             192.168.10.34/24 metric 100 fe80::d20d:e0ff:fe08:8a61/64
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             192.168.10.10/24 metric 100 fe80::d20d:1dff:fe4b:3cae/64 
 
 ubuntu@public-vm:~$ ping -c 4 8.8.8.8
 PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-64 bytes from 8.8.8.8: icmp_seq=1 ttl=107 time=16.6 ms
-64 bytes from 8.8.8.8: icmp_seq=2 ttl=107 time=16.2 ms
-64 bytes from 8.8.8.8: icmp_seq=3 ttl=107 time=16.4 ms
-64 bytes from 8.8.8.8: icmp_seq=4 ttl=107 time=16.3 ms
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=114 time=22.8 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=114 time=22.4 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=114 time=22.5 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=114 time=22.5 ms
 
 --- 8.8.8.8 ping statistics ---
 4 packets transmitted, 4 received, 0% packet loss, time 3005ms
-rtt min/avg/max/mdev = 16.200/16.376/16.563/0.129 ms
+rtt min/avg/max/mdev = 22.414/22.530/22.788/0.150 ms
 
 ubuntu@public-vm:~$ curl -s ifconfig.me
-84.252.131.9
+84.201.157.90
 ```
 
 Публичная ВМ выходит в интернет напрямую — внешний адрес совпадает с её
@@ -101,28 +101,28 @@ ubuntu@public-vm:~$ curl -s ifconfig.me
 ubuntu@public-vm:~$ ssh ubuntu@192.168.20.10
 
 ubuntu@private-vm:~$ ip -br a
-lo               UNKNOWN        127.0.0.1/8 ::1/128
-eth0             UP             192.168.20.10/24 metric 100 fe80::d20d:eeff:fe3c:b844/64
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             192.168.20.10/24 metric 100 fe80::d20d:17ff:fe0e:4ada/64 
 
 ubuntu@private-vm:~$ ip route show
-default via 192.168.20.1 dev eth0 proto dhcp src 192.168.20.10 metric 100
-192.168.20.0/24 dev eth0 proto kernel scope link src 192.168.20.10 metric 100
-192.168.20.1 dev eth0 proto dhcp scope link src 192.168.20.10 metric 100
-192.168.20.2 dev eth0 proto dhcp scope link src 192.168.20.10 metric 100
+default via 192.168.20.1 dev eth0 proto dhcp src 192.168.20.10 metric 100 
+192.168.20.0/24 dev eth0 proto kernel scope link src 192.168.20.10 metric 100 
+192.168.20.1 dev eth0 proto dhcp scope link src 192.168.20.10 metric 100 
+192.168.20.2 dev eth0 proto dhcp scope link src 192.168.20.10 metric 100 
 
 ubuntu@private-vm:~$ ping -c 4 8.8.8.8
 PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-64 bytes from 8.8.8.8: icmp_seq=1 ttl=104 time=17.8 ms
-64 bytes from 8.8.8.8: icmp_seq=2 ttl=104 time=16.8 ms
-64 bytes from 8.8.8.8: icmp_seq=3 ttl=104 time=16.8 ms
-64 bytes from 8.8.8.8: icmp_seq=4 ttl=104 time=16.9 ms
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=111 time=22.3 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=111 time=21.1 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=111 time=21.0 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=111 time=21.0 ms
 
 --- 8.8.8.8 ping statistics ---
-4 packets transmitted, 4 received, 0% packet loss, time 3006ms
-rtt min/avg/max/mdev = 16.807/17.097/17.795/0.405 ms
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 20.994/21.370/22.330/0.556 ms
 
 ubuntu@private-vm:~$ curl -s ifconfig.me
-111.88.255.12
+84.201.175.60
 
 ubuntu@private-vm:~$ sudo apt-get update
 Hit:1 http://mirror.yandex.ru/ubuntu jammy InRelease
@@ -136,7 +136,7 @@ Reading package lists... Done
 ```
 
 **Подтверждение работы NAT:** на приватной ВМ нет публичного адреса на
-интерфейсе, а `curl ifconfig.me` возвращает `111.88.255.12` — публичный IP
+интерфейсе, а `curl ifconfig.me` возвращает `84.201.175.60` — публичный IP
 NAT-инстанса. Значит, исходящий трафик приватной подсети действительно
 проходит через NAT-инстанс по статическому маршруту `0.0.0.0/0`.
 
@@ -145,19 +145,15 @@ NAT-инстанса. Значит, исходящий трафик приват
 ## Скриншоты консоли Yandex Cloud
 
 ### Подсети VPC
-![Подсети VPC](img/01-vpc-subnets.png)
+![scr1](scrs/scr1.png)
 
 ### Таблица маршрутизации
-![Таблица маршрутизации](img/02-route-table.png)
+![scr2](scrs/scr2.png)
 
 ### Список виртуальных машин
-![Виртуальные машины](img/03-compute-instances.png)
+![scr3](scrs/scr3.png)
 
 ### NAT-инстанс
-![NAT-инстанс](img/04-nat-instance.png)
+![scr4](scrs/scr4.png)
 
 ---
-
-## Задание 2. AWS (дополнительное)
-
-Не выполнялось.
