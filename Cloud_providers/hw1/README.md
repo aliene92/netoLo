@@ -3,7 +3,7 @@
 Выполнено в Yandex Cloud (зона `ru-central1-a`) с помощью Terraform v1.16.1,
 провайдер `yandex-cloud/yandex` v0.225.0.
 
-## Структура репозитория
+## Файлы
 
 ```
 .
